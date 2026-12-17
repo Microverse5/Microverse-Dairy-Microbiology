@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073b5c">
+  <meta name="description" content="MICROVERSE — an interactive Dairy Microbiology Learning Lab. Learn, play and explore dairy microbiology.">
+  <title>MICROVERSE | Dairy Microbiology Learning Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#073b5c;--blue:#087eaa;--teal:#20c7bd;--mint:#dffaf5;--ice:#f1fbff;--ink:#15394d;--muted:#638092;--white:#fff;--line:#dceef2;--shadow:0 20px 60px rgba(7,59,92,.12)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:#fff}a{text-decoration:none;color:inherit}.container{width:min(1160px,calc(100% - 44px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(220,238,242,.8)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.08em;color:var(--navy)}.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 8px 18px #20c7bd44}.navlinks{display:flex;align-items:center;gap:29px;color:#547184;font-size:13px;font-weight:700}.navlinks a:hover{color:var(--blue)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:13px 20px;background:var(--navy);color:#fff;font-weight:700;font-size:13px;box-shadow:0 10px 22px #073b5c24;transition:.2s}.nav-cta:hover,.btn:hover{transform:translateY(-2px);background:#09577d}.menu{display:none;background:none;border:0;font-size:25px;color:var(--navy)}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 20%,#d8fbf5 0,transparent 30%),linear-gradient(125deg,#f1fbff 0%,#fff 55%,#e8fbf7 100%);padding:86px 0 78px}.hero:before{content:"";position:absolute;width:460px;height:460px;border:1px solid #20c7bd33;border-radius:50%;right:-160px;top:-210px;box-shadow:0 0 0 45px #20c7bd0c,0 0 0 90px #20c7bd09}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;position:relative}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#078c91;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;background:#dffaf5;padding:9px 13px;border-radius:30px}.eyebrow span{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px #20c7bd25}.hero h1{font-family:Manrope,sans-serif;color:var(--navy);font-size:clamp(42px,5.4vw,68px);line-height:1.06;letter-spacing:-.055em;margin:23px 0 18px}.hero h1 em{font-style:normal;color:var(--blue)}.hero p{font-size:16px;line-height:1.8;color:#607e8e;max-width:520px;margin:0 0 28px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap}.btn.secondary{background:white;color:var(--navy);border:1px solid var(--line);box-shadow:none}.btn.secondary:hover{background:#f2fbfc}.micro-note{display:flex;align-items:center;gap:9px;margin-top:27px;color:#76909c;font-size:12px}.micro-note b{color:#168e94}
+    .visual{min-height:410px;position:relative;display:grid;place-items:center}.orbit{position:absolute;width:365px;height:365px;border:1px dashed #55cfc4;border-radius:50%;animation:spin 40s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:var(--teal);top:52px;left:48px;box-shadow:0 0 0 8px #20c7bd20}.orbit:after{top:auto;left:auto;right:23px;bottom:72px;background:#1689bd}@keyframes spin{to{transform:rotate(360deg)}}.lab-card{position:relative;width:min(350px,90%);height:330px;border-radius:32px;background:linear-gradient(145deg,#fff,#e9fbfa);box-shadow:0 28px 70px #0b688326;border:1px solid #fff;display:flex;align-items:center;justify-content:center;overflow:hidden}.lab-card:before{content:"";position:absolute;width:245px;height:245px;border-radius:50%;background:linear-gradient(135deg,#baf5ed,#d8f4ff);top:44px}.flask{position:relative;width:125px;height:180px;filter:drop-shadow(0 14px 10px #087eaa22)}.flask-neck{position:absolute;top:0;left:47px;width:32px;height:63px;border:8px solid #fff;border-bottom:0;border-radius:8px 8px 0 0;background:#b7e8ed}.flask-body{position:absolute;top:48px;left:8px;width:110px;height:122px;border:8px solid white;border-radius:22px 22px 42px 42px;background:linear-gradient(160deg,#b5f4e7 0 40%,#29bdb9 41% 100%);clip-path:polygon(35% 0,65% 0,65% 20%,100% 85%,90% 100%,10% 100%,0 85%,35% 20%)}.bubble{position:absolute;border-radius:50%;background:#fff9}.b1{width:14px;height:14px;left:42px;top:105px}.b2{width:9px;height:9px;left:75px;top:130px}.b3{width:7px;height:7px;left:56px;top:145px}.float-tag{position:absolute;background:#fff;border:1px solid #e1f1f2;box-shadow:var(--shadow);border-radius:16px;padding:12px 15px;font-size:12px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:9px}.float-tag span{font-size:20px}.tag-one{top:50px;left:0}.tag-two{right:-5px;top:110px}.tag-three{bottom:42px;left:14px}
+    .stats{padding:22px 0;background:white;border-bottom:1px solid var(--line)}.stats-row{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.stat{padding:8px 20px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{display:block;font-family:Manrope;font-size:14px;color:var(--navy)}.stat span{font-size:11px;color:#7b95a2}
+    section{padding:88px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 44px}.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#079b9b;font-weight:800}.section-head h2{font-family:Manrope,sans-serif;font-size:clamp(30px,4vw,43px);letter-spacing:-.04em;color:var(--navy);margin:12px 0}.section-head p{color:var(--muted);line-height:1.8;font-size:14px;margin:0}.features{background:#f7fcfd}.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.feature-card{background:#fff;border:1px solid #e4f0f2;border-radius:22px;padding:25px 21px;transition:.25s}.feature-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#b9e9e4}.feature-icon{width:51px;height:51px;border-radius:16px;background:#e4faf6;display:grid;place-items:center;font-size:24px;margin-bottom:20px}.feature-card h3{font-family:Manrope;color:var(--navy);font-size:16px;margin:0 0 10px}.feature-card p{font-size:12px;line-height:1.75;color:#718a98;margin:0}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:center}.about-art{background:linear-gradient(145deg,#e2f9f5,#edf8ff);border-radius:30px;min-height:340px;display:grid;place-items:center;position:relative;overflow:hidden}.about-art:before,.about-art:after{content:"";position:absolute;border:1px solid #4dc9bf55;border-radius:50%;width:250px;height:250px}.about-art:after{width:320px;height:320px}.petri{z-index:1;width:190px;height:190px;border-radius:50%;border:12px solid #fff;background:radial-gradient(circle at 30% 35%,#fff 0 4px,transparent 5px),radial-gradient(circle at 65% 28%,#fff 0 5px,transparent 6px),radial-gradient(circle at 55% 70%,#fff 0 4px,transparent 5px),radial-gradient(circle at 28% 67%,#fff 0 6px,transparent 7px),linear-gradient(135deg,#8de7d8,#62c7d9);box-shadow:0 20px 50px #087eaa30;display:grid;place-items:center;font-size:54px}.about-copy .kicker{display:block}.about-copy h2{font-family:Manrope;font-size:38px;line-height:1.15;letter-spacing:-.04em;color:var(--navy);margin:13px 0}.about-copy p{color:var(--muted);font-size:14px;line-height:1.9}.check-list{list-style:none;padding:0;margin:23px 0 0;display:grid;gap:13px}.check-list li{font-size:13px;color:#456779;display:flex;gap:11px;align-items:flex-start}.check-list li:before{content:"✓";width:20px;height:20px;flex:0 0 20px;border-radius:50%;display:grid;place-items:center;background:#dffaf5;color:#079b91;font-weight:900}
+    .about-us-extra{margin-top:28px;padding:22px 24px;border:1px solid #dceef2;background:linear-gradient(135deg,#f5fcfd,#eafaf7);border-radius:20px}.about-us-extra h3{font-family:Manrope;color:var(--navy);font-size:16px;margin:0 0 9px}.about-us-extra p{font-size:12px;line-height:1.8;color:#668392;margin:0}.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:28px}.contact-item{background:#fff;border:1px solid #deedf0;border-radius:17px;padding:19px}.contact-item .contact-icon{font-size:21px}.contact-item strong{display:block;font-family:Manrope;font-size:12px;color:var(--navy);margin:9px 0 5px}.contact-item span,.contact-item a{font-size:11px;color:#6b8795;overflow-wrap:anywhere}.contact-note{font-size:10px;color:#8aa0aa;margin-top:13px;line-height:1.6}
+    .market{background:linear-gradient(130deg,#073b5c,#075a79);color:white;position:relative;overflow:hidden}.market:after{content:"";position:absolute;width:450px;height:450px;border:1px solid #ffffff18;border-radius:50%;right:-170px;top:-180px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff06}.market .section-head h2{color:white}.market .section-head p{color:#b9d6df}.market .kicker{color:#66e1d3}.market-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.market-card{padding:28px;border:1px solid #ffffff24;background:#ffffff0c;border-radius:22px;backdrop-filter:blur(8px)}.market-card .emoji{font-size:30px}.market-card h3{font-family:Manrope;margin:17px 0 9px;font-size:17px}.market-card p{font-size:12px;line-height:1.8;color:#c2dce4;margin:0}
+    .pricing{background:#f7fcfd}.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}.price-card{background:white;border:1px solid #deedf0;border-radius:23px;padding:28px;position:relative;display:flex;flex-direction:column}.price-card.featured{border:2px solid var(--teal);box-shadow:0 20px 50px #0c8d8b18;transform:translateY(-8px)}.popular{position:absolute;right:18px;top:17px;background:#dffaf5;color:#078e8b;font-size:9px;font-weight:900;letter-spacing:.1em;padding:7px 10px;border-radius:20px}.plan{font-size:12px;color:#5c7a89;font-weight:800}.price{font-family:Manrope;color:var(--navy);font-size:34px;font-weight:800;letter-spacing:-.05em;margin:14px 0 3px}.period{font-size:11px;color:#8aa0aa}.price-desc{font-size:12px;line-height:1.7;color:#718a98;min-height:43px;margin:16px 0}.price-card ul{list-style:none;padding:18px 0 22px;margin:0;border-top:1px solid var(--line);display:grid;gap:12px;flex:1}.price-card li{font-size:12px;color:#547182}.price-card li:before{content:"✓";color:#0ca89d;font-weight:900;margin-right:9px}.price-card .btn{width:100%;font-size:12px}.price-card .btn.light{background:#e9f8f7;color:#087e82;box-shadow:none}.pricing-note{text-align:center;color:#8aa0aa;font-size:11px;margin-top:25px;line-height:1.7}
+    .cta{padding:78px 0;background:linear-gradient(120deg,#e4faf6,#effaff)}.cta-inner{background:linear-gradient(120deg,#087eaa,#073b5c);border-radius:30px;padding:48px 55px;display:flex;align-items:center;justify-content:space-between;gap:30px;color:white;position:relative;overflow:hidden}.cta-inner:after{content:"🧫";position:absolute;right:27%;font-size:130px;opacity:.09;transform:rotate(-18deg)}.cta h2{font-family:Manrope;font-size:32px;letter-spacing:-.04em;margin:0 0 9px}.cta p{font-size:13px;color:#c7e5ec;margin:0}.cta .btn{background:#fff;color:var(--navy);position:relative;z-index:1;white-space:nowrap}
+    footer{background:#052d47;color:#c3dce5;padding:34px 0}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-brand{color:white;font-family:Manrope;font-weight:800;letter-spacing:.1em}.footer-sub{font-size:11px;color:#8db1bf;margin-top:5px}.footer-links{display:flex;gap:20px;font-size:11px}.copyright{font-size:10px;color:#83a5b3;margin-top:23px;border-top:1px solid #ffffff1b;padding-top:18px}
+    @media(max-width:900px){.hero-grid{gap:20px}.feature-grid{grid-template-columns:repeat(2,1fr)}.about-grid{gap:35px}.navlinks{gap:15px}.price-card{padding:22px}}
+    @media(max-width:680px){.container{width:min(100% - 32px,520px)}nav{height:66px}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;padding:20px 24px;background:white;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.nav-cta{display:none}.menu{display:block}.hero{padding:58px 0 55px}.hero-grid{grid-template-columns:1fr}.hero h1{font-size:46px}.visual{min-height:350px}.orbit{width:300px;height:300px}.lab-card{height:280px;width:290px}.tag-one{left:0;top:25px}.tag-two{right:-2px;top:92px}.tag-three{bottom:24px}.stats-row{grid-template-columns:1fr;gap:8px}.stat{border:0;border-bottom:1px solid var(--line);padding:11px}.stat:last-child{border:0}section{padding:65px 0}.feature-grid,.market-grid,.price-grid,.contact-grid{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr}.about-art{min-height:280px}.about-copy h2{font-size:32px}.price-card.featured{transform:none}.cta{padding:55px 0}.cta-inner{padding:32px 25px;display:block}.cta h2{font-size:27px}.cta .btn{margin-top:22px}.footer-row{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container"><nav>
+      <a class="brand" href="#home"><span class="brand-mark">✦</span> MICROVERSE</a>
+      <div class="navlinks" id="navlinks">
+        <a href="#features">App Advantages</a><a href="#about">About Us</a><a href="#market">Target Market</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="https://microverse-dairy-microbiology-learning-lab-5.ai.studio/" target="_blank" rel="noopener">Launch Microverse ↗</a>
+      <button class="menu" aria-label="Toggle navigation" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    </nav></div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span></span> DAIRY MICROBIOLOGY LEARNING LAB</div>
+          <h1>Discover the <em>micro world</em> of dairy.</h1>
+          <p>Explore microorganisms, understand food safety and experience dairy science in a more interactive way. Your learning adventure starts inside MICROVERSE.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://microverse-dairy-microbiology-learning-lab-5.ai.studio/" target="_blank" rel="noopener">Launch Microverse <span>↗</span></a>
+            <a class="btn secondary" href="#features">Explore Features ↓</a>
+          </div>
+          <div class="micro-note"><b>LEARN • PLAY • EXPLORE</b><span>— A new way to experience dairy microbiology</span></div>
+        </div>
+        <div class="visual" aria-label="Illustration of a microbiology laboratory flask">
+          <div class="orbit"></div>
+          <div class="lab-card"><div class="flask"><div class="flask-neck"></div><div class="flask-body"></div><i class="bubble b1"></i><i class="bubble b2"></i><i class="bubble b3"></i></div></div>
+          <div class="float-tag tag-one"><span>🦠</span> Microorganisms</div>
+          <div class="float-tag tag-two"><span>🥛</span> Dairy Science</div>
+          <div class="float-tag tag-three"><span>🔬</span> Explore & Learn</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats"><div class="container stats-row">
+      <div class="stat"><strong>INTERACTIVE LEARNING</strong><span>Go beyond traditional notes</span></div>
+      <div class="stat"><strong>LEARN AT YOUR PACE</strong><span>Explore concepts step by step</span></div>
+      <div class="stat"><strong>DAIRY-FOCUSED CONTENT</strong><span>Built around microbiology learning</span></div>
+    </div></div>
+
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-head"><span class="kicker">THE LEARNING EXPERIENCE</span><h2>More than just reading notes.</h2><p>Discover learning tools designed to make Dairy Microbiology more engaging, practical and memorable.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon">📚</div><h3>Interactive Notes</h3><p>Explore organised learning notes and revisit important concepts in Dairy Microbiology.</p></article>
+          <article class="feature-card"><div class="feature-icon">🎮</div><h3>Activities & Games</h3><p>Reinforce your understanding through fun activities related to microorganisms and dairy products.</p></article>
+          <article class="feature-card"><div class="feature-icon">📝</div><h3>Assessments & Quizzes</h3><p>Test your knowledge, practise key topics and check your understanding as you learn.</p></article>
+          <article class="feature-card"><div class="feature-icon">🖐️</div><h3>Gesture Interaction</h3><p>Experience webcam-based gesture interaction for a more immersive digital learning activity.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-art"><div class="petri">🧫</div></div>
+        <div class="about-copy"><span class="kicker">WELCOME TO MICROVERSE</span><h2>Where dairy science meets digital discovery.</h2><p>MICROVERSE is an interactive Dairy Microbiology Learning Lab created to support the exploration of microorganisms, dairy products and food safety concepts through digital learning.</p><p>Whether you are revising a topic or exploring a new concept, MICROVERSE brings learning resources and interactive experiences together in one place.</p>
+          <ul class="check-list"><li>Explore dairy microbiology concepts in an organised way</li><li>Make learning active with games and interactive activities</li><li>Review your knowledge through quizzes and assessments</li><li>Discover a fresh approach to digital learning</li></ul>
+          <div class="about-us-extra"><h3>Our Mission & Vision</h3><p><strong>Our Mission:</strong> To make Dairy Microbiology easier to understand through accessible, engaging and interactive digital learning. <strong>Our Vision:</strong> To become a useful learning companion for students, educators and professionals in the dairy and food industries.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="market" id="market">
+      <div class="container">
+        <div class="section-head"><span class="kicker">MADE FOR MULTIPLE LEARNING ENVIRONMENTS</span><h2>Who can use MICROVERSE?</h2><p>A flexible digital learning concept for the wider dairy, food science and education community.</p></div>
+        <div class="market-grid">
+          <article class="market-card"><div class="emoji">🎓</div><h3>Universities & Colleges</h3><p>Support students and educators with interactive resources for Dairy Technology, Food Science and related programmes.</p></article>
+          <article class="market-card"><div class="emoji">🏭</div><h3>Dairy Manufacturing Companies</h3><p>Complement learning and awareness initiatives related to dairy microbiology, hygiene and food safety.</p></article>
+          <article class="market-card"><div class="emoji">👩‍🍳</div><h3>Culinary Schools</h3><p>Introduce food and dairy microbiology concepts that help learners understand product quality and safe food handling.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="section-head"><span class="kicker">SIMPLE & FLEXIBLE OPTIONS</span><h2>Choose your learning plan.</h2><p>Proposed packages designed for individual learners, academic institutions and industry partners.</p></div>
+        <div class="price-grid">
+          <article class="price-card"><div class="plan">FOR INDIVIDUAL LEARNERS</div><div class="price">RM8.90</div><div class="period">per month</div><p class="price-desc">Student Premium — an accessible option for students who want to explore more.</p><ul><li>Access to learning resources</li><li>Interactive learning activities</li><li>Quizzes and knowledge practice</li></ul><a class="btn light" href="https://microverse-dairy-microbiology-learning-lab-5.ai.studio/" target="_blank" rel="noopener">Explore Microverse ↗</a></article>
+          <article class="price-card featured"><span class="popular">ACADEMIC</span><div class="plan">FOR EDUCATIONAL INSTITUTIONS</div><div class="price">RM1,500</div><div class="period">per year</div><p class="price-desc">Academic License — a proposed option for universities and colleges.</p><ul><li>Academic learning use</li><li>Support for classroom activities</li><li>Suitable for student learning groups</li></ul><a class="btn" href="mailto:microverse.learninglab@gmail.com?subject=MICROVERSE%20Academic%20License">Enquire Now ↗</a></article>
+          <article class="price-card"><div class="plan">FOR DAIRY & FOOD INDUSTRY</div><div class="price">RM2,500</div><div class="period">per year</div><p class="price-desc">Industry License — a proposed option for dairy manufacturing and related organisations.</p><ul><li>Industry-oriented learning use</li><li>Food safety learning support</li><li>Suitable for staff learning initiatives</li></ul><a class="btn light" href="mailto:microverse.learninglab@gmail.com?subject=MICROVERSE%20Industry%20License">Enquire Now ↗</a></article>
+        </div>
+        <p class="pricing-note">*Pricing is presented as a proposed package structure for project and commercialisation purposes. Availability, access terms and included services are subject to confirmation.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head"><span class="kicker">GET IN TOUCH</span><h2>Let's connect with MICROVERSE.</h2><p>Have a question about the learning platform, academic access or industry licensing? Reach out to the MICROVERSE team.</p></div>
+        <div class="contact-grid">
+          <div class="contact-item"><div class="contact-icon">✉️</div><strong>Email</strong><a href="mailto:microverse.learninglab@example.com">microverse.learninglab@example.com</a></div>
+          <div class="contact-item"><div class="contact-icon">📞</div><strong>Contact Number</strong><span>+60 00-000 0000 (sample number)</span></div>
+          <div class="contact-item"><div class="contact-icon">📍</div><strong>Location</strong><span>Malaysia · Online learning platform</span></div>
+        </div>
+        <p class="contact-note">Note: The email and telephone number above are sample contact details for the landing page design. Replace them with your official contact information before publishing.</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container"><div class="cta-inner"><div><h2>Ready to explore the micro world?</h2><p>Step into MICROVERSE and discover a more interactive way to learn Dairy Microbiology.</p></div><a class="btn" href="https://microverse-dairy-microbiology-learning-lab-5.ai.studio/" target="_blank" rel="noopener">Launch Microverse ↗</a></div></div>
+    </section>
+  </main>
+  <footer><div class="container"><div class="footer-row"><div><div class="footer-brand">✦ MICROVERSE</div><div class="footer-sub">Dairy Microbiology Learning Lab · Learn • Play • Explore</div></div><div class="footer-links"><a href="#features">Features</a><a href="#market">Target Market</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="https://microverse-dairy-microbiology-learning-lab-5.ai.studio/" target="_blank" rel="noopener">Learning Lab ↗</a></div></div><div class="copyright">© 2026 MICROVERSE. Dairy Microbiology Learning Lab.</div></div></footer>
+</body>
+</html>
